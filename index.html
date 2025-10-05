@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>QUIZ CASTLE</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- User menu on top left -->
+  <div id="user-menu" style="display:none; position: fixed; top: 10px; left: 10px; background: #5a7d7c; color: white; padding: 8px 12px; border-radius: 6px; cursor: pointer; user-select:none;">
+    <span id="user-email-display"></span> &#x25BC;
+    <div id="user-dropdown" style="display:none; position: absolute; top: 30px; left: 0; background: #dbe9e4; color: #002f2f; min-width: 140px; border-radius: 6px; box-shadow: 0 0 8px #406562;">
+      <p onclick="showProfile()" style="margin: 10px; cursor: pointer;">Profile</p>
+      <p onclick="logout()" style="margin: 10px; cursor: pointer;">Logout</p>
+    </div>
+  </div>
+
+  <!-- Login Section -->
+  <div id="login-section" class="form-section">
+    <h2>Login</h2>
+
+    <label for="user-category">I am a:</label>
+    <select id="user-category">
+      <option value="" selected disabled>Select Category</option>
+      <option value="school">School Student</option>
+      <option value="college">College Student</option>
+      <option value="employee">Employee</option>
+    </select>
+
+    <input type="email" id="login-email" placeholder="Email Address" />
+    <input type="password" id="login-password" placeholder="Password" />
+    <button onclick="login()">Login</button>
+    <p id="login-feedback" class="feedback"></p>
+
+    <p>Don't have an account? <span onclick="showSignup()" class="link">Sign Up</span></p>
+  </div>
+
+  <!-- Sign Up Section -->
+  <div id="signup-section" class="form-section" style="display:none;">
+    <h2>Create Account</h2>
+
+    <label for="signup-category">I am a:</label>
+    <select id="signup-category">
+      <option value="" selected disabled>Select Category</option>
+      <option value="school">School Student</option>
+      <option value="college">College Student</option>
+      <option value="employee">Employee</option>
+    </select>
+
+    <input type="email" id="signup-email" placeholder="Email Address" />
+    <input type="password" id="signup-password" placeholder="Password" />
+    <button onclick="signup()">Sign Up</button>
+    <p id="signup-feedback" class="feedback"></p>
+
+    <p>Already have an account? <span onclick="showLogin()" class="link">Login</span></p>
+  </div>
+
+  <!-- Quiz Setup Section -->
+  <div id="quiz-setup" class="quiz-section" style="display:none;">
+    <h3>Select Category and Prepare</h3>
+    <p id="profile-category-display"></p>
+    <label for="category">Quiz Category:</label>
+    <select id="category" onchange="showTopics()">
+      <option value="" selected disabled>Select Topic</option>
+    </select>
+    <label for="difficulty">Difficulty Mode:</label>
+    <select id="difficulty">
+      <option value="easy" selected>Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Difficult</option>
+    </select>
+    <button onclick="startQuiz()">Start Quiz</button>
+  </div>
+
+  <!-- Quiz Section -->
+  <div id="quiz-section" class="quiz-section" style="display:none;">
+    <h3 id="question"></h3>
+    <div id="answers"></div>
+    <p id="timer"></p>
+    <button onclick="nextQuestion()">Next</button>
+  </div>
+
+  <!-- Result Section -->
+  <div id="result-section" class="quiz-section" style="display:none;">
+    <h2>Results</h2>
+    <p>Score: <span id="result-score"></span></p>
+    <p>Accuracy: <span id="result-accuracy"></span>%</p>
+    <p>Feedback: <span id="result-feedback"></span></p>
+    <button onclick="restart()">Restart Quiz</button>
+  </div>
+
+  <!-- Profile Section -->
+  <div id="profile-section" class="quiz-section" style="display:none;">
+    <h2>Profile</h2>
+    <p><strong>Email:</strong> <span id="profile-email"></span></p>
+    <p><strong>Category:</strong> <span id="profile-category"></span></p>
+    <label for="profile-name">Name:</label>
+    <input type="text" id="profile-name" placeholder="Enter Name" />
+    <label for="profile-age">Age:</label>
+    <input type="number" id="profile-age" placeholder="Enter Age" />
+    <label for="profile-bio">Bio:</label>
+    <textarea id="profile-bio" placeholder="Tell about yourself"></textarea>
+    <button onclick="saveProfile()">Save Profile</button>
+    <button onclick="closeProfile()">Close</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
